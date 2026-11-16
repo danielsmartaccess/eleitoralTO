@@ -1662,28 +1662,43 @@ const CANDIDATOS_JOAO_LISBOA_MARANHAO = {
 };
 
 // --------------------------------------------------------------------
-// Questionário — João Lisboa (MA), pesquisa municipal / cenário 2028.
-// Segunda coleta em João Lisboa, com instrumento TOTALMENTE diferente da
-// primeira (intenção de voto 2026): por isso é uma pesquisa à parte, com
-// `municipio` próprio ("João Lisboa - Municipal 2028"). `municipio` é a chave
-// única de tudo (entrevistas, dashboard, relatório); reaproveitar "João Lisboa"
-// misturaria as duas coletas. Os ids são sequenciais (q1..q13); a
-// correspondência com o instrumento do cliente é feita por `papel`.
+// Fábrica — pesquisa municipal / cenário 2028 (Maranhão). Instrumento
+// próprio dos municípios em que o cliente pediu uma abordagem nova, SEPARADA
+// de qualquer coleta anterior da cidade: por isso cada uma recebe um
+// `municipio` próprio (ex.: "João Lisboa - Municipal 2028"). `municipio` é a
+// chave única de tudo (entrevistas, dashboard, relatório); reaproveitar o nome
+// de uma coleta anterior misturaria as bases.
 //
-// Todas as estimuladas recebem "Não sabe / Não opinou" automaticamente (motor).
-// Só `avaliacaoPrefeito` (escala de 5 pontos) é conhecido pelo dashboard; os
-// demais papéis servem ao relatório Excel (dashboard os ignora).
+// Ids sequenciais (q1..qN); a correspondência com o instrumento do cliente é
+// feita por `papel` (mapaSemantico). Todas as estimuladas recebem "Não sabe /
+// Não opinou" automaticamente (motor). Só `avaliacaoPrefeito` (escala de 5
+// pontos) é conhecido pelo dashboard; os demais papéis servem ao relatório
+// Excel (o dashboard os ignora).
+//
+// Variações entre municípios: nº de simulações (um oponente por simulação,
+// sempre contra o 1º nome de `prefeito2028`, o atual), pergunta aberta do
+// principal problema administrativo, e a ordem das opções de rede social.
 // --------------------------------------------------------------------
-function criarPerguntasJoaoLisboaMunicipal2028() {
+const REDES_SOCIAIS_MUNICIPAL_2028 = {
+  whatsapp: "WhatsApp",
+  instagram: "Instagram",
+  tiktok: "TikTok",
+  facebook: "Facebook",
+  youtube: "YouTube",
+  kwai: "Kwai",
+};
+
+function criarPerguntasMunicipal2028MA(cidadeUF, { simulacoesContra, problemaAdministrativo = false, ordemRedes }) {
   const abertaComAtalhos = { tipo: "open_text", obrigatoria: true, maxLength: 120, atalhos: ["Não sabe", "Não opinou", "Nenhum"] };
-  const simulacao = (letra) => ({
+  const letras = simulacoesContra.map((_, i) => String.fromCharCode(65 + i));
+  const simulacoes = letras.map((letra) => ({
     papel: `simulacao${letra}`,
     tipo: "single_choice",
-    texto: `Simulação ${letra} — Se, nas eleições municipais de 2028, o cenário político para prefeito de João Lisboa-MA fosse apenas estes dois nomes, em quem você votaria?`,
+    texto: `Simulação ${letra} — Se, nas eleições municipais de 2028, o cenário político para prefeito de ${cidadeUF} fosse apenas estes dois nomes, em quem você votaria?`,
     obrigatoria: true,
     randomize: true,
     opcoesRef: `simulacao${letra}`,
-  });
+  }));
   const perguntas = [
     {
       papel: "avaliacaoPrefeito",
@@ -1714,7 +1729,7 @@ function criarPerguntasJoaoLisboaMunicipal2028() {
     {
       papel: "vereadorMaisAtuante",
       tipo: "single_choice",
-      texto: "Na sua visão política, qual dos vereadores você considera o mais atuante na Câmara Municipal de João Lisboa-MA?",
+      texto: `Na sua visão política, qual dos vereadores você considera o mais atuante na Câmara Municipal de ${cidadeUF}?`,
       obrigatoria: true,
       randomize: true,
       opcoesRef: "vereadoresAtuais",
@@ -1722,33 +1737,36 @@ function criarPerguntasJoaoLisboaMunicipal2028() {
     {
       papel: "prefeito2028Aberta",
       ...abertaComAtalhos,
-      texto: "Em relação às eleições municipais de 2028, quem você queria que fosse candidato(a) a prefeito(a) de João Lisboa-MA?",
+      texto: `Em relação às eleições municipais de 2028, quem você queria que fosse candidato(a) a prefeito(a) de ${cidadeUF}?`,
     },
     {
       papel: "prefeito2028Estimulada",
       tipo: "single_choice",
-      texto: "Se os candidatos fossem estes seguintes nomes, em quem você votaria para prefeito(a) de João Lisboa-MA?",
+      texto: `Se os candidatos fossem estes seguintes nomes, em quem você votaria para prefeito(a) de ${cidadeUF}?`,
       obrigatoria: true,
       randomize: true,
       opcoesRef: "prefeito2028",
     },
-    simulacao("A"),
-    simulacao("B"),
-    simulacao("C"),
+    ...simulacoes,
     {
       papel: "vice2028Aberta",
       ...abertaComAtalhos,
-      texto: "Na sua opinião, quem você acha que seria um bom nome para ser vice-prefeito(a) de João Lisboa-MA em 2028?",
+      texto: `Na sua opinião, quem você acha que seria um bom nome para ser vice-prefeito(a) de ${cidadeUF} em 2028?`,
     },
     {
       papel: "vereador2028Aberta",
       ...abertaComAtalhos,
-      texto: "Em 2028, quem você queria eleito(a) ou reeleito(a) vereador(a) de João Lisboa-MA?",
+      texto: `Em 2028, quem você queria eleito(a) ou reeleito(a) vereador(a) de ${cidadeUF}?`,
+    },
+    problemaAdministrativo && {
+      papel: "problemaAdministrativoAberta",
+      ...abertaComAtalhos,
+      texto: `Qual o principal problema administrativo do município de ${cidadeUF}?`,
     },
     {
       papel: "grupoWhatsAppAberta",
       ...abertaComAtalhos,
-      texto: "Na sua opinião, qual é o grupo de WhatsApp mais movimentado da cidade de João Lisboa-MA?",
+      texto: `Na sua opinião, qual é o grupo de WhatsApp mais movimentado da cidade de ${cidadeUF}?`,
     },
     {
       papel: "veiculoComunicacao",
@@ -1768,44 +1786,39 @@ function criarPerguntasJoaoLisboaMunicipal2028() {
       texto: "Qual rede social você mais usa para se atualizar e interagir?",
       obrigatoria: true,
       randomize: false,
-      opcoes: [
-        { id: "whatsapp", texto: "WhatsApp" },
-        { id: "instagram", texto: "Instagram" },
-        { id: "tiktok", texto: "TikTok" },
-        { id: "facebook", texto: "Facebook" },
-        { id: "youtube", texto: "YouTube" },
-        { id: "kwai", texto: "Kwai" },
-      ],
+      opcoes: ordemRedes.map((id) => ({ id, texto: REDES_SOCIAIS_MUNICIPAL_2028[id] })),
     },
-  ];
+  ].filter(Boolean);
   return perguntas.map(({ papel, ...pergunta }, i) => ({ id: `q${i + 1}`, papel, ...pergunta }));
 }
 
-const FABIO_HOLANDA = { id: "fabio_holanda", texto: "Fábio Holanda" };
-const CANDIDATOS_JOAO_LISBOA_MUNICIPAL_2028 = {
-  vereadoresAtuais: [
-    { id: "roni_marcelino", texto: "Roni Marcelino" },
-    { id: "meuryane_bezerra", texto: "Meuryane Bezerra" },
-    { id: "geneilson_dourado", texto: "Geneilson Dourado" },
-    { id: "marcones_oliveira", texto: "Marcones Oliveira" },
-    { id: "berlande", texto: "Berlande" },
-    { id: "carla_rocha", texto: "Carla Rocha" },
-    { id: "evaldo_seledor", texto: "Evaldo Seledor" },
-    { id: "joao_filho", texto: "João Filho" },
-    { id: "prof_eva_magda", texto: "Prof. Eva Magda" },
-    { id: "jackson_rocha", texto: "Jackson Rocha" },
-    { id: "jose_do_valdimiro", texto: "José do Valdimiro" },
-  ],
-  prefeito2028: [
-    FABIO_HOLANDA,
-    { id: "branco_diorgenes", texto: "Branco Diorgenes" },
-    { id: "jairo_madeira", texto: "Jairo Madeira" },
-    { id: "roni_marcelino", texto: "Roni Marcelino" },
-  ],
-  simulacaoA: [FABIO_HOLANDA, { id: "branco_diorgenes", texto: "Branco Diorgenes" }],
-  simulacaoB: [FABIO_HOLANDA, { id: "jairo_madeira", texto: "Jairo Madeira" }],
-  simulacaoC: [FABIO_HOLANDA, { id: "roni_marcelino", texto: "Roni Marcelino" }],
-};
+/** `prefeito2028[0]` é o atual (titular); cada simulação o coloca contra um
+ *  dos ids de `simulacoesContra`, na ordem A, B, C... */
+function criarPesquisaMunicipal2028MA({
+  id, municipio, nome, cidadeUF, prefeitoAtual, vereadoresAtuais, prefeito2028, simulacoesContra,
+  problemaAdministrativo, ordemRedes = ["whatsapp", "instagram", "tiktok", "facebook", "youtube", "kwai"],
+  ativoParaColeta = true,
+}) {
+  const perguntas = criarPerguntasMunicipal2028MA(cidadeUF, { simulacoesContra, problemaAdministrativo, ordemRedes });
+  const titular = prefeito2028[0];
+  const candidatos = { vereadoresAtuais, prefeito2028 };
+  simulacoesContra.forEach((idOponente, i) => {
+    const oponente = prefeito2028.find((c) => c.id === idOponente);
+    if (!oponente) throw new Error(`${municipio}: simulação contra "${idOponente}", que não está em prefeito2028`);
+    candidatos[`simulacao${String.fromCharCode(65 + i)}`] = [titular, oponente];
+  });
+  return {
+    id,
+    pesquisa: { nome, municipio },
+    ativoParaColeta,
+    prefeitoAtual,
+    NSNO_ID,
+    NSNO_TEXTO,
+    candidatos,
+    perguntas,
+    perguntasSemanticas: mapaSemantico(perguntas),
+  };
+}
 
 // --------------------------------------------------------------------
 // Pesquisa: São Bernardo (MA) 2026
@@ -2466,31 +2479,76 @@ const PESQUISA_JOAO_LISBOA_MA = {
 };
 
 // --------------------------------------------------------------------
-// Pesquisa: João Lisboa (MA) — municipal / cenário 2028 (coleta ABERTA).
+// Pesquisa: João Lisboa (MA) — municipal / cenário 2028 (ENCERRADA).
 // Pesquisa à parte da "João Lisboa" acima (intenção de voto 2026, encerrada).
 // --------------------------------------------------------------------
-const PESQUISA_JOAO_LISBOA_MUNICIPAL_2028_MA = (() => {
-  const perguntas = criarPerguntasJoaoLisboaMunicipal2028();
-  return {
-    id: "joao_lisboa_municipal_2028_ma",
-    pesquisa: {
-      nome: "Pesquisa Municipal João Lisboa (MA) — Cenário 2028",
-      municipio: "João Lisboa - Municipal 2028",
-    },
-    ativoParaColeta: true,
-    prefeitoAtual: "Fábio Holanda",
-    NSNO_ID,
-    NSNO_TEXTO,
-    candidatos: { ...CANDIDATOS_JOAO_LISBOA_MUNICIPAL_2028 },
-    perguntas,
-    perguntasSemanticas: mapaSemantico(perguntas),
-  };
-})();
+const PESQUISA_JOAO_LISBOA_MUNICIPAL_2028_MA = criarPesquisaMunicipal2028MA({
+  id: "joao_lisboa_municipal_2028_ma",
+  municipio: "João Lisboa - Municipal 2028",
+  nome: "Pesquisa Municipal João Lisboa (MA) — Cenário 2028",
+  cidadeUF: "João Lisboa-MA",
+  prefeitoAtual: "Fábio Holanda",
+  ativoParaColeta: false,
+  vereadoresAtuais: [
+    { id: "roni_marcelino", texto: "Roni Marcelino" },
+    { id: "meuryane_bezerra", texto: "Meuryane Bezerra" },
+    { id: "geneilson_dourado", texto: "Geneilson Dourado" },
+    { id: "marcones_oliveira", texto: "Marcones Oliveira" },
+    { id: "berlande", texto: "Berlande" },
+    { id: "carla_rocha", texto: "Carla Rocha" },
+    { id: "evaldo_seledor", texto: "Evaldo Seledor" },
+    { id: "joao_filho", texto: "João Filho" },
+    { id: "prof_eva_magda", texto: "Prof. Eva Magda" },
+    { id: "jackson_rocha", texto: "Jackson Rocha" },
+    { id: "jose_do_valdimiro", texto: "José do Valdimiro" },
+  ],
+  prefeito2028: [
+    { id: "fabio_holanda", texto: "Fábio Holanda" },
+    { id: "branco_diorgenes", texto: "Branco Diorgenes" },
+    { id: "jairo_madeira", texto: "Jairo Madeira" },
+    { id: "roni_marcelino", texto: "Roni Marcelino" },
+  ],
+  simulacoesContra: ["branco_diorgenes", "jairo_madeira", "roni_marcelino"],
+});
+
+// --------------------------------------------------------------------
+// Pesquisa: São João do Paraíso (MA) — municipal / cenário 2028 (coleta
+// ABERTA). 2 simulações, com pergunta aberta do principal problema
+// administrativo; rede social lista Kwai antes de YouTube (ordem do cliente).
+// --------------------------------------------------------------------
+const PESQUISA_SAO_JOAO_DO_PARAISO_MA = criarPesquisaMunicipal2028MA({
+  id: "sao_joao_do_paraiso_ma",
+  municipio: "São João do Paraíso",
+  nome: "Pesquisa Municipal São João do Paraíso (MA) — Cenário 2028",
+  cidadeUF: "São João do Paraíso-MA",
+  prefeitoAtual: "Marcos Vinícius",
+  ativoParaColeta: true,
+  problemaAdministrativo: true,
+  ordemRedes: ["whatsapp", "instagram", "tiktok", "facebook", "kwai", "youtube"],
+  vereadoresAtuais: [
+    { id: "preto_reis", texto: "Preto Reis" },
+    { id: "carneiro", texto: "Carneiro" },
+    { id: "leonardo_barros", texto: "Leonardo Barros" },
+    { id: "marcilo_docin", texto: "Marcilo Docin" },
+    { id: "dario_castro", texto: "Dário Castro" },
+    { id: "rivaldo_rural", texto: "Rivaldo Rural" },
+    { id: "marcos_andre", texto: "Marcos André" },
+    { id: "jonson_milhomem", texto: "Jonson Milhomem" },
+    { id: "manoel_do_sitio", texto: "Manoel do Sítio" },
+  ],
+  prefeito2028: [
+    { id: "marcos_vinicius", texto: "Marcos Vinícius" },
+    { id: "wener_araujo", texto: "Wener Araújo" },
+    { id: "beto_regis", texto: "Beto Régis" },
+  ],
+  simulacoesContra: ["wener_araujo", "beto_regis"],
+});
 
 // --------------------------------------------------------------------
 // Registro de pesquisas disponíveis + seleção ativa no aparelho.
 // --------------------------------------------------------------------
 const PESQUISAS_CONFIG = {
+  sao_joao_do_paraiso_ma: PESQUISA_SAO_JOAO_DO_PARAISO_MA,
   joao_lisboa_municipal_2028_ma: PESQUISA_JOAO_LISBOA_MUNICIPAL_2028_MA,
   carrasco_bonito_to: PESQUISA_CARRASCO_BONITO_TO,
   darcinopolis_to: PESQUISA_DARCINOPOLIS_TO,

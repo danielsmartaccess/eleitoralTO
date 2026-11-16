@@ -7,12 +7,14 @@ IndexedDB, Supabase e GitHub Pages — no espírito do projeto Coleta Canaã.
 Cobre mais de um município/estado na mesma instância do app, cada um como uma
 pesquisa própria em `config/pesquisa.js` (candidatos e prefeito atual
 diferentes; questionário e disputas estaduais/nacionais compartilhados dentro
-do mesmo estado). Coleta em campo atualmente aberta só em **João Lisboa (MA)**,
-na pesquisa **"João Lisboa - Municipal 2028"** (13 perguntas: avaliação da
-administração, aprovação do prefeito, vereador mais atuante, cenários de
-prefeito/vice/vereador 2028 com 3 simulações de dois nomes, grupo de WhatsApp,
-veículo e rede social mais usados) — coleta separada da intenção de voto 2026
-de João Lisboa, com `municipio` próprio. As coletas do 2º turno (Tocantins:
+do mesmo estado). Coleta em campo atualmente aberta só em **São João do
+Paraíso (MA)** (13 perguntas: avaliação da administração, aprovação do
+prefeito, vereador mais atuante, cenários de prefeito/vice/vereador 2028 com 2
+simulações de dois nomes, principal problema administrativo, grupo de WhatsApp,
+veículo e rede social mais usados). O instrumento "municipal 2028" vem da
+fábrica `criarPesquisaMunicipal2028MA` e cada cidade tem `municipio` próprio
+(**João Lisboa - Municipal 2028**, já encerrada, é a outra coleta dele, separada
+da intenção de voto 2026). As coletas do 2º turno (Tocantins:
 **Carrasco Bonito**, **Darcinópolis** e **Aguiarnópolis**) e todas as do
 1º turno estão encerradas e seguem só para consulta em
 dashboard/relatório/admin (`ativoParaColeta: false` em `config/pesquisa.js`):
