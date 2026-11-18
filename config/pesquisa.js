@@ -2513,7 +2513,7 @@ const PESQUISA_JOAO_LISBOA_MUNICIPAL_2028_MA = criarPesquisaMunicipal2028MA({
 
 // --------------------------------------------------------------------
 // Pesquisa: São João do Paraíso (MA) — municipal / cenário 2028 (coleta
-// ABERTA). 2 simulações, com pergunta aberta do principal problema
+// ENCERRADA). 2 simulações, com pergunta aberta do principal problema
 // administrativo; rede social lista Kwai antes de YouTube (ordem do cliente).
 // --------------------------------------------------------------------
 const PESQUISA_SAO_JOAO_DO_PARAISO_MA = criarPesquisaMunicipal2028MA({
@@ -2522,7 +2522,7 @@ const PESQUISA_SAO_JOAO_DO_PARAISO_MA = criarPesquisaMunicipal2028MA({
   nome: "Pesquisa Municipal São João do Paraíso (MA) — Cenário 2028",
   cidadeUF: "São João do Paraíso-MA",
   prefeitoAtual: "Marcos Vinícius",
-  ativoParaColeta: true,
+  ativoParaColeta: false,
   problemaAdministrativo: true,
   ordemRedes: ["whatsapp", "instagram", "tiktok", "facebook", "kwai", "youtube"],
   vereadoresAtuais: [
