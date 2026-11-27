@@ -2546,7 +2546,7 @@ const PESQUISA_SAO_JOAO_DO_PARAISO_MA = criarPesquisaMunicipal2028MA({
 
 // --------------------------------------------------------------------
 // Pesquisa: Praia Norte (TO) — eleição suplementar para prefeito(a) (coleta
-// ABERTA). Instrumento de pergunta única. Sem papel conhecido pelo dashboard:
+// ENCERRADA em 27/11/2026). Instrumento de pergunta única. Sem papel conhecido pelo dashboard:
 // apuração pelo relatório Excel.
 // --------------------------------------------------------------------
 const PESQUISA_PRAIA_NORTE_TO = (() => {
@@ -2567,7 +2567,7 @@ const PESQUISA_PRAIA_NORTE_TO = (() => {
       nome: "Pesquisa Eleitoral Praia Norte (TO) — Eleição Suplementar",
       municipio: "Praia Norte",
     },
-    ativoParaColeta: true,
+    ativoParaColeta: false,
     NSNO_ID,
     NSNO_TEXTO,
     candidatos: {
