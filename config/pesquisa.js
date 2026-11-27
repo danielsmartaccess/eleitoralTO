@@ -2545,10 +2545,50 @@ const PESQUISA_SAO_JOAO_DO_PARAISO_MA = criarPesquisaMunicipal2028MA({
 });
 
 // --------------------------------------------------------------------
+// Pesquisa: Praia Norte (TO) — eleição suplementar para prefeito(a) (coleta
+// ABERTA). Instrumento de pergunta única. Sem papel conhecido pelo dashboard:
+// apuração pelo relatório Excel.
+// --------------------------------------------------------------------
+const PESQUISA_PRAIA_NORTE_TO = (() => {
+  const perguntas = [
+    {
+      id: "q1",
+      papel: "prefeitoSuplementarEstimulada",
+      tipo: "single_choice",
+      texto: "Se a eleição suplementar para prefeito(a) de Praia Norte-TO fosse hoje, em qual destes nomes você votaria?",
+      obrigatoria: true,
+      randomize: true,
+      opcoesRef: "prefeitoSuplementar",
+    },
+  ];
+  return {
+    id: "praia_norte_to",
+    pesquisa: {
+      nome: "Pesquisa Eleitoral Praia Norte (TO) — Eleição Suplementar",
+      municipio: "Praia Norte",
+    },
+    ativoParaColeta: true,
+    NSNO_ID,
+    NSNO_TEXTO,
+    candidatos: {
+      prefeitoSuplementar: [
+        { id: "dra_hellen", texto: "Dra. Hellen" },
+        { id: "dil_do_moacir", texto: "Dil do Moacir" },
+        { id: "ze_do_teodoro", texto: "Zé do Teodoro" },
+        { id: "cabeca", texto: "Cabeça" },
+      ],
+    },
+    perguntas,
+    perguntasSemanticas: mapaSemantico(perguntas),
+  };
+})();
+
+// --------------------------------------------------------------------
 // Registro de pesquisas disponíveis + seleção ativa no aparelho.
 // --------------------------------------------------------------------
 const PESQUISAS_CONFIG = {
   sao_joao_do_paraiso_ma: PESQUISA_SAO_JOAO_DO_PARAISO_MA,
+  praia_norte_to: PESQUISA_PRAIA_NORTE_TO,
   joao_lisboa_municipal_2028_ma: PESQUISA_JOAO_LISBOA_MUNICIPAL_2028_MA,
   carrasco_bonito_to: PESQUISA_CARRASCO_BONITO_TO,
   darcinopolis_to: PESQUISA_DARCINOPOLIS_TO,

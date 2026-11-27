@@ -7,7 +7,9 @@ IndexedDB, Supabase e GitHub Pages — no espírito do projeto Coleta Canaã.
 Cobre mais de um município/estado na mesma instância do app, cada um como uma
 pesquisa própria em `config/pesquisa.js` (candidatos e prefeito atual
 diferentes; questionário e disputas estaduais/nacionais compartilhados dentro
-do mesmo estado). **Nenhuma coleta está aberta no momento.** As pesquisas
+do mesmo estado). Coleta em campo aberta só em **Praia Norte (TO)**, na eleição
+suplementar para prefeito(a), com instrumento de pergunta única, apurado pelo
+relatório Excel. As pesquisas
 "municipal 2028" (13 perguntas: avaliação da administração, aprovação do
 prefeito, vereador mais atuante, cenários de prefeito/vice/vereador 2028 com
 simulações de dois nomes, grupo de WhatsApp, veículo e rede social mais usados)
